@@ -165,9 +165,8 @@ which is not recorded), and a check in the window confirmed that copy and paste 
 opens no context menu. The traces showed editor mode on after connecting and off before `$$app_exit`, no `[js]` or
 `failed` lines, and no refused request but SoundCloud's, by design.
 
-The KATANA-50 MkII was checked on macOS 27.2.1 with 1.0.1 by [@seldomcouth](https://github.com/seldomcouth),
-following [`doc/testing.md`](doc/testing.md); the details are in
-[#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14). Thank you!
+The KATANA-50 MkII was checked on macOS 27.2.1 with 1.0.1, following [`doc/testing.md`](doc/testing.md); the details
+are in [#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14).
 
 The HEAD and ARTIST MkII were checked with the 0.1.x Python shell on 2026-10-28 (the HEAD MkII with 0.1.0, the
 ARTIST MkII again with 0.1.1).
