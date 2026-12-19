@@ -130,9 +130,7 @@ is not taken over.
 Tested on macOS 27.2 (Apple Silicon), over USB, with Roland's KATANA USB driver, using the native app (1.0.0, and 1.0.1
 with the HEAD MkII): the signed bundle from `make app`, run with `BTS_TRACE=1` on a copy of the data folder, with the
 trace logs read afterwards. The HEAD and ARTIST MkII were run one after the other on the same data folder, and the
-checks that ran differ; the table ticks only what ran with each amp, and `–` marks what did not. The KATANA-50 MkII was
-checked by [@seldomcouth](https://github.com/seldomcouth) with the same setup on macOS 27.2.1 and 1.0.1
-([#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14)) — thank you!
+checks that ran differ; the table ticks only what ran with each amp, and `–` marks what did not.
 
 | Amplifier | Identity Reply (model code) | Connects | Reads patches | Amp → app | App → amp | Librarian / files | Closing (editor mode off) | Date |
 |---|---|---|---|---|---|---|---|---|
@@ -167,17 +165,9 @@ which is not recorded), and a check in the window confirmed that copy and paste 
 opens no context menu. The traces showed editor mode on after connecting and off before `$$app_exit`, no `[js]` or
 `failed` lines, and no refused request but SoundCloud's, by design.
 
-What ran with the KATANA-50 MkII on 1.0.1, over several launches (2026-11-22, reported in
-[#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14)):
-
-- It connected to the stored `KATANA` without the device picker, read all 9 user patches and the current patch, and
-  turned editor mode on; MIDI worked both ways.
-- The Librarian took over 7 livesets from Roland's app; All Data Backup (`.alb`) saved (its restore did not run);
-  `.tsl` export and re-import; a deleted patch and liveset stayed gone on the next launch.
-- Tone Central's previews on the amp, a YouTube preview and adding a liveset; a web link opened in the default browser
-  and no new window opened.
-- Unplugging and replugging it reconnected it; ending `BossToneStudio Web Content` reloaded the page and reconnected.
-- It closed cleanly through the handshake with Cmd-Q, Cmd-W, the close button and `osascript -e 'quit app …'`.
+The KATANA-50 MkII was checked on macOS 27.2.1 with 1.0.1 by [@seldomcouth](https://github.com/seldomcouth),
+following [`doc/testing.md`](doc/testing.md); the details are in
+[#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14). Thank you!
 
 The HEAD and ARTIST MkII were checked with the 0.1.x Python shell on 2026-10-28 (the HEAD MkII with 0.1.0, the
 ARTIST MkII again with 0.1.1).
@@ -193,7 +183,7 @@ The amp rows (MIDI, remembering the device, closing, file dialogs, deleting, win
 without an amp, with `--browser` and in a WKWebView: Roland's page loads under its security policy without errors,
 offline mode and Tone Central (catalogue, a liveset's `.tsl`) work and its YouTube player loads, the import took over
 Roland's 29 livesets, and the built bundle serves its own copy of the web app. Tone Central's liveset details and adding
-a liveset also ran with the ARTIST MkII and the 50 MkII. SoundCloud is no longer proxied.
+a liveset also ran with the ARTIST MkII. SoundCloud is no longer proxied.
 
 | Area | Status |
 |---|---|
