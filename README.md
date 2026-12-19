@@ -129,13 +129,16 @@ is not taken over.
 
 Tested on macOS 27.2 (Apple Silicon), over USB, with Roland's KATANA USB driver, using the native app (1.0.0, and 1.0.1
 with the HEAD MkII): the signed bundle from `make app`, run with `BTS_TRACE=1` on a copy of the data folder, with the
-trace logs read afterwards. The two amps were run one after the other on the same data folder, and the checks that ran
-differ; the table ticks only what ran with each amp, and `–` marks what did not.
+trace logs read afterwards. The HEAD and ARTIST MkII were run one after the other on the same data folder, and the
+checks that ran differ; the table ticks only what ran with each amp, and `–` marks what did not. The KATANA-50 MkII was
+checked by [@seldomcouth](https://github.com/seldomcouth) with the same setup on macOS 27.2.1 and 1.0.1
+([#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14)) — thank you!
 
 | Amplifier | Identity Reply (model code) | Connects | Reads patches | Amp → app | App → amp | Librarian / files | Closing (editor mode off) | Date |
 |---|---|---|---|---|---|---|---|---|
 | KATANA-HEAD MkII | `41 33 03 … 08` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 2026-10-30 |
 | KATANA-ARTIST MkII | `41 33 03 … 09` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 2026-10-29 |
+| KATANA-50 MkII | `41 33 03 … 05` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 2026-11-22 |
 
 What ran with the KATANA-ARTIST MkII, over two launches:
 
@@ -148,7 +151,7 @@ What ran with the KATANA-ARTIST MkII, over two launches:
 What ran with the KATANA-HEAD MkII on 1.0.0, in one launch (2026-10-29):
 
 - It reconnected without the device picker and read its current patch on connect; MIDI worked both ways.
-- The page's `alert` showed (an invalid `.tsl` import).
+- An invalid `.tsl` import was refused with an error dialog.
 - Unplugging and replugging it reconnected it (`midi.changed`, a new Identity Reply).
 - It closed cleanly through the handshake.
 
@@ -164,21 +167,33 @@ which is not recorded), and a check in the window confirmed that copy and paste 
 opens no context menu. The traces showed editor mode on after connecting and off before `$$app_exit`, no `[js]` or
 `failed` lines, and no refused request but SoundCloud's, by design.
 
-The same two amps were checked with the 0.1.x Python shell on 2026-10-28 (the HEAD MkII with 0.1.0, the ARTIST MkII
-again with 0.1.1).
+What ran with the KATANA-50 MkII on 1.0.1, over several launches (2026-11-22, reported in
+[#14](https://github.com/romansklenar/boss-tone-studio-mac/issues/14)):
 
-Other MkII models (KATANA-50 MkII, -100 MkII, -100/212 MkII) use model codes in the same range the editor accepts but
-are untested; [`doc/testing.md`](doc/testing.md) lists what to check. Both amps above show up as the CoreMIDI port
-`KATANA`; connect one amp at a time.
+- It connected to the stored `KATANA` without the device picker, read all 9 user patches and the current patch, and
+  turned editor mode on; MIDI worked both ways.
+- The Librarian took over 7 livesets from Roland's app; All Data Backup (`.alb`) saved (its restore did not run);
+  `.tsl` export and re-import; a deleted patch and liveset stayed gone on the next launch.
+- Tone Central's previews on the amp, a YouTube preview and adding a liveset; a web link opened in the default browser
+  and no new window opened.
+- Unplugging and replugging it reconnected it; ending `BossToneStudio Web Content` reloaded the page and reconnected.
+- It closed cleanly through the handshake with Cmd-Q, Cmd-W, the close button and `osascript -e 'quit app …'`.
+
+The HEAD and ARTIST MkII were checked with the 0.1.x Python shell on 2026-10-28 (the HEAD MkII with 0.1.0, the
+ARTIST MkII again with 0.1.1).
+
+Other MkII models (KATANA-100 MkII, -100/212 MkII) use model codes in the same range the editor accepts but are
+untested; [`doc/testing.md`](doc/testing.md) lists what to check. The amps above show up as the CoreMIDI port `KATANA`;
+connect one amp at a time.
 
 ## Status
 
 The amp rows (MIDI, remembering the device, closing, file dialogs, deleting, window) record the native app (1.0.0,
-1.0.1) run with the two amps; what ran with each is under Verified amplifiers. The other rows come from earlier checks
+1.0.1) run with the three amps; what ran with each is under Verified amplifiers. The other rows come from earlier checks
 without an amp, with `--browser` and in a WKWebView: Roland's page loads under its security policy without errors,
 offline mode and Tone Central (catalogue, a liveset's `.tsl`) work and its YouTube player loads, the import took over
 Roland's 29 livesets, and the built bundle serves its own copy of the web app. Tone Central's liveset details and adding
-a liveset also ran with the ARTIST MkII. SoundCloud is no longer proxied.
+a liveset also ran with the ARTIST MkII and the 50 MkII. SoundCloud is no longer proxied.
 
 | Area | Status |
 |---|---|
@@ -188,7 +203,7 @@ a liveset also ran with the ARTIST MkII. SoundCloud is no longer proxied.
 | Remembering the chosen device | ✅ reconnects on the next launch |
 | Closing the window (editor mode off, `$$app_exit`) | ✅ through the handshake, with Cmd-Q and with the close button; the page turns editor mode off and calls `$$app_exit` itself |
 | Librarian taken over from Roland's app | ✅ 29 livesets / 254 patches loaded in the original order |
-| File dialogs | ✅ `.tsl` export and re-import, All Data Backup (`.alb`) saved and restored; an invalid `.tsl` import shows the page's `alert`; with 0.1.x a Gen 3 `.tsl` was refused by Roland's code ("UNSUPPORTED DATA") |
+| File dialogs | ✅ `.tsl` export and re-import, All Data Backup (`.alb`) saved and restored; an invalid `.tsl` import is refused with Roland's "UNSUPPORTED DATA" dialog; with 0.1.x a Gen 3 `.tsl` was refused by Roland's code ("UNSUPPORTED DATA") |
 | Deleting livesets/patches | ✅ a deleted patch and liveset stay gone after reopening the app |
 | Tone Central | ✅ through a local proxy: catalogue, details, adding a liveset; the YouTube preview player loads (playback not checked); SoundCloud previews ❌ (Roland's old API key returns 401) |
 | Window | ✅ copy and paste in text fields, no context menu on right click; a web link opens in the default browser |
@@ -249,7 +264,7 @@ How this project relates to each point:
 - **Partial bridge.** Only the commands the MkII app calls are implemented, plus the bridge's own batch fetch of
   events ([ADR-0014](doc/decisions/ADR-0014-events-in-batches.md)). A call to anything else throws in the page, and
   the error is logged.
-- **Limited testing.** Two amps on macOS 27.2 with the native app (see Verified amplifiers); other MkII models and
+- **Limited testing.** Three amps on macOS 27.2 with the native app (see Verified amplifiers); other MkII models and
   macOS 14–26 are untested.
 - **Signing.** The bundle is ad-hoc signed with the hardened runtime, not notarized. Built locally it opens normally;
   copied from elsewhere it needs right-click → Open, and a stricter future Gatekeeper could refuse it.

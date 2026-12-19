@@ -114,8 +114,8 @@ Behaviour worth knowing:
 ## Amp behaviour (observed)
 
 - CoreMIDI ports: `KATANA` and `KATANA DAW CTRL`; the editor uses `KATANA`.
-- Identity Reply: `F0 7E 00 06 02 41 33 03 00 00 <model> 00 00 00 F7` — model `08` KATANA-HEAD MkII, `09`
-  KATANA-ARTIST MkII.
+- Identity Reply: `F0 7E 00 06 02 41 33 03 00 00 <model> 00 00 00 F7` — model `05` KATANA-50 MkII, `08`
+  KATANA-HEAD MkII, `09` KATANA-ARTIST MkII.
 - First launch: with no stored device, the page opens the device picker and connects nothing on its own.
 - After connecting, the page turns editor mode on (DT1 `7F 00 00 01 = 01`) and off when closing (`= 00`).
 - The first few DT1s use device ID `10` (the page's default), then the ID from the Identity Reply. Every parameter
