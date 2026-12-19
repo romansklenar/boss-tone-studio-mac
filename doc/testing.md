@@ -32,7 +32,7 @@ MIDI message (`<- midi.message`) is logged.
 
 | Check | What the trace shows |
 |---|---|
-| The amp answers | `<- midi.message ['F07E000602413303000008000000F7', …]` — Identity Reply; the byte after `00 00` is the model (`08` HEAD, `09` ARTIST) |
+| The amp answers | `<- midi.message ['F07E000602413303000008000000F7', …]` — Identity Reply; the byte after `00 00` is the model (`05` 50, `08` HEAD, `09` ARTIST) |
 | It connected | `-> $$midi_inconnect` / `$$midi_outconnect` with the `KATANA` port |
 | Editor mode on | `-> $$midi_send ['F041…12 7F000001 01 …']` after connecting |
 | Amp → app | `<- midi.message ['F041000000003312…']` when turning the amp's knobs |
